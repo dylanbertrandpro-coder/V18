@@ -1171,3 +1171,41 @@ body:has(.arena) nav{background:#0c0a19;border-top:1px solid #ffffff16;border-ra
 .glint15 span{left:10%;top:59%;width:17%;height:13%;transform:skewY(4deg)}.glint15 b{left:2%;top:80%}
 .no-ask .arena .stage aside{height:25%;grid-template-rows:1fr 1fr}
 .arena .stage aside button[data-a="go:2"] svg{color:#ffd75a}
+
+.homeShortcuts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 6px 4.5%;
+  flex: none;
+}
+.homeShortcuts button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #1f1d32;
+  color: #e1ddec;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+.homeShortcuts button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.homeShortcuts .live18 {
+  border-color: #ff8ad478;
+  box-shadow: 0 0 9px #ff5ec23a;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .stage { grid-row: 1 / 6; }
+  .homeShortcuts { grid-column: 2; }
+  .homeShortcuts button { min-height: 32px; }
+}

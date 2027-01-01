@@ -31,6 +31,8 @@ const $ = (q) => document.querySelector(q),
 const paths = {camera:"M2 7H7L9 4H15L17 7H22V20H2ZM16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13",
   home: "M3 10 12 3 21 10V20Q21 21 20 21H15V14H9V21H4Q3 21 3 20Z",
   user: "M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0",
+  userPlus: "M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21a8 7 0 0 1 14-4M20 9v6m-3-3h6",
+  star: "M12 2l3 6.4 7 1-5 5 .9 7-5.9-3-6.1 3 1-7-5-5 7-1Z",
   cup: "M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V21M7 21H17",
   bell: "M5 10a7 7 0 0 1 14 0Q19 15 21 17H3Q5 15 5 10M10 20Q12 23 14 20",
   plus: "M12 4V20M4 12H20",
@@ -681,6 +683,11 @@ const s=today(),d=counts(),pairs=counts(1),heart='<svg class="heart" aria-hidden
 return `<section class="arena">
 <div class="mast"><strong>Paf<span>Stat</span></strong>${b("backup",me?cloud:"Local","cloud11",'aria-label="Sauvegarde et récupération"')}${b("alerts",icon("bell")+(social?.alerts.length?'<i class="badge"></i>':''),"round",'aria-label="Notifications"')}${circle("settings","more","Réglages")}</div>
 <div class="scores" aria-live="polite">${["Aujourd’hui","Ce mois","Cette année"].map((t,i)=>'<button type="button" data-a="detail14:'+i+'">'+t+'<strong>'+score([10,7,4][i])+'</strong><span class="duoTotal" title="Secouage de couette privé" aria-label="Secouage de couette privé · '+score([10,7,4][i],pairs)+'">'+heart+score([10,7,4][i],pairs)+'</span></button>' ).join("")}</div>
+<div class="homeShortcuts" role="group" aria-label="Raccourcis">
+${b("inviteNow",icon("userPlus")+"<span>Ajout d’ami</span>")}
+${b("go:2",icon("cup")+"<span>Ligue des Paf</span>")}
+${b("events18",icon("star")+"<span>Événements</span>",live18.length?"live18":"")}
+</div>
 <div class="stage"><svg class="room152" aria-hidden="true" viewBox="0 0 948 800" preserveAspectRatio="none">
 <defs>
 <image id="scene18" href="/room.webp" width="948" height="1659" y="-252"/>
@@ -700,7 +707,7 @@ return `<section class="arena">
 <use href="#scene18" clip-path="url(#sides18)"/>
 <g class="desk152"><use href="#scene18" clip-path="url(#desk18)"/></g>
 <g class="duvet152"><use href="#scene18" clip-path="url(#bed18)"/></g>
-</svg>${b("outfit",figure(look(),'0 -15 300 615'),"model "+(look()[12]?"girl15":"boy15") ,'aria-label="Personnaliser mon avatar"')}<aside>${b("inviteNow",'<span>'+icon("user")+"<b>+</b></span>Ajout d’ami")}${b("go:2",icon("cup")+"Ligue des Paf")}${b('events18','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.4 7 1-5 5 .9 7-5.9-3-6.1 3 1-7-5-5 7-1Z"/></svg>Événements',live18.length?'live18':'')}</aside></div>
+</svg>${b("outfit",figure(look(),'0 -15 300 615'),"model "+(look()[12]?"girl15":"boy15") ,'aria-label="Personnaliser mon avatar"')}</div>
 <div class="deck"><div class="identity"><div><strong>${me?.name||"Mon avatar"}</strong><div>${full(s)}</div></div></div>
 ${b("add:0",icon("plus")+"<span>Secouage<br>de bambou</span>","strike")}${b("add:1",icon("plus")+"<span>Secouage<br>de couette</span>","second")}</div></section>
 <div class="panel"><div class="row between"><h3>7 derniers jours</h3>${b("go:1", "Calendrier" + icon("right"), "link")}</div><div class="week">${Array.from(
